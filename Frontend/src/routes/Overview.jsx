@@ -79,7 +79,7 @@ const TELEMETRY_WAVE = [
 ];
 
 export default function Overview() {
-  const { activeMine, health } = useMine();
+  const { activeMine, mines, setMineId, health } = useMine();
   const navigate = useNavigate();
   const [slideIdx, setSlideIdx] = useState(0);
 
@@ -282,7 +282,7 @@ export default function Overview() {
                 Fractured Bench &amp; Blast-Hole Monitoring
               </h4>
               <p className="text-[11px] text-slate-200 mt-1">
-                Synchronized Libo &amp; Narvik joint survey specimens connected to live AI inference.
+                {activeMine.operator} • Bench slopes scored with our 310-patch Multimodal Transformer.
               </p>
               <Button
                 size="sm"
@@ -349,14 +349,24 @@ export default function Overview() {
       {/* 5. Bottom Row: Spatial GIS Risk Map & Recent Geotechnical Events */}
       <div className="grid grid-cols-12 gap-4">
         <Card className="col-span-12 lg:col-span-8 border shadow-sm overflow-hidden">
-          <CardHeader className="pb-2 border-b bg-slate-50/70 flex flex-row items-center justify-between">
+          <CardHeader className="pb-2 border-b bg-slate-50/70 flex flex-row flex-wrap items-center justify-between gap-2">
             <CardTitle className="text-sm font-bold text-slate-800 flex items-center gap-2">
               <MapPin className="h-4 w-4 text-blue-700" /> Spatial Mine Risk Heatmap ({activeMine.name})
             </CardTitle>
-            <span className="text-xs text-slate-500 font-medium">Live Multi-Sensor GIS Interpolation</span>
+            <span className="text-xs text-slate-500 font-medium font-mono">
+              {activeMine.commodity} • {activeMine.state}
+            </span>
           </CardHeader>
           <CardContent className="p-3">
-            <Heatmap points={activeMine.points} center={activeMine.center} />
+            <Heatmap
+              points={activeMine.points}
+              center={activeMine.center}
+              bounds={activeMine.bounds}
+              boundary={activeMine.boundary}
+              allMines={mines}
+              activeMineId={activeMine.id}
+              onSelectMine={setMineId}
+            />
           </CardContent>
         </Card>
 
@@ -368,13 +378,7 @@ export default function Overview() {
             <span className="text-[11px] text-slate-400 font-mono">Past 12h</span>
           </CardHeader>
           <CardContent className="pt-3 space-y-2.5 text-xs">
-            {[
-              { msg: "Highwall asperity shear anomaly (Libo-13-4-1)", time: "10 mins ago", level: "bg-red-500" },
-              { msg: "Rainfall threshold warning (18.4 mm/h)", time: "32 mins ago", level: "bg-amber-500" },
-              { msg: "Pore pressure node SNS-1004 elevation spike", time: "1 hour ago", level: "bg-amber-500" },
-              { msg: "3D PLY LiDAR joint scan synchronized", time: "2 hours ago", level: "bg-blue-600" },
-              { msg: "Multimodal Transformer weights verified (<1e-6)", time: "4 hours ago", level: "bg-emerald-500" },
-            ].map((m, i) => (
+            {(activeMine.events || []).map((m, i) => (
               <div
                 key={i}
                 className="flex items-center justify-between p-2.5 rounded-lg border bg-white hover:bg-slate-50 transition-colors"

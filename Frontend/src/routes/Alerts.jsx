@@ -3,7 +3,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { useMine } from "@/lib/mineContext";
 import {
   TriangleAlert,
   BellRing,
@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 
 export default function Alerts() {
+  const { activeMine } = useMine();
   const [saved, setSaved] = useState(false);
   const [channels, setChannels] = useState({
     sms: true,
@@ -38,11 +39,11 @@ export default function Alerts() {
   };
 
   const alertHistory = [
-    { type: "Critical", zone: "Zone A-7 (Toe)", detail: "Highwall displacement 16.2 mm/day exceeded critical threshold", time: "12 mins ago", color: "bg-red-100 text-red-700 border-red-200" },
-    { type: "Warning", zone: "West Pit Face", detail: "Heavy rainfall spike (28 mm/hr) detected by meteorological station", time: "45 mins ago", color: "bg-amber-100 text-amber-700 border-amber-200" },
-    { type: "Warning", zone: "Bench 4B", detail: "Piezometer pore water pressure exceeded 185 kPa", time: "1 hour ago", color: "bg-amber-100 text-amber-700 border-amber-200" },
-    { type: "Advisory", zone: "South Ramp", detail: "Haul truck traffic induced vibration within safety envelope", time: "3 hours ago", color: "bg-blue-100 text-blue-700 border-blue-200" },
-    { type: "System", zone: "Sensor Grid", detail: "Automated baseline calibration cycle complete across 47 active nodes", time: "6 hours ago", color: "bg-emerald-100 text-emerald-700 border-emerald-200" },
+    { type: "Critical", zone: `${activeMine.shortName} — ${activeMine.points?.[0]?.zone || "Highwall Crest"}`, detail: "Highwall displacement 16.2 mm/day exceeded critical threshold", time: "12 mins ago", color: "bg-red-100 text-red-700 border-red-200" },
+    { type: "Warning", zone: `${activeMine.shortName} — ${activeMine.points?.[1]?.zone || "Haul Ramp"}`, detail: `Rainfall intensity (${activeMine.rainfall}/hr) flagged by meteorological station`, time: "45 mins ago", color: "bg-amber-100 text-amber-700 border-amber-200" },
+    { type: "Warning", zone: `${activeMine.shortName} — ${activeMine.points?.[2]?.zone || "Catch Berm"}`, detail: "Piezometer pore water pressure exceeded 185 kPa", time: "1 hour ago", color: "bg-amber-100 text-amber-700 border-amber-200" },
+    { type: "Advisory", zone: `${activeMine.operator}`, detail: `Slope dip baseline calibrated around ${activeMine.meanAngle}`, time: "3 hours ago", color: "bg-blue-100 text-blue-700 border-blue-200" },
+    { type: "System", zone: `Sensor Grid (${activeMine.activeSensors})`, detail: "Automated baseline calibration cycle complete across active pit nodes", time: "6 hours ago", color: "bg-emerald-100 text-emerald-700 border-emerald-200" },
   ];
 
   return (

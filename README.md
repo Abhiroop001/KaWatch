@@ -27,8 +27,8 @@
   - Isolates physical rock specimen geometry $M_{\text{rock}}$ and polar stereonet disk $M_{\text{polar\_disk}}$ cleanly from white scanner borders and coordinate tick labels, achieving **`124/124 (100.00%)`** TIF Pointing Game hit accuracy and **`246/248 (99.19%)`** composite accuracy.
 - **Interactive 3D LiDAR Point Cloud Viewer**:
   - Stream and inspect real `.ply` scans (`Libo` & `Narvik` 40,401-vertex meshes) in Three.js (`@react-three/fiber`) with elevation gradient mapping and one-click routing into live Transformer inference.
-- **Multi-Mine GIS & Worker Safety Tracking**:
-  - Switch dynamically across **Libo Highwall Pit**, **Narvik Open-Cast**, and **Jharia Coalfield Pit #3**, monitor crew telemetry on Leaflet maps, and dispatch automated evacuation sirens & alert rules.
+- **Geo-Verified Indian Open-Pit GIS & Worker Safety Tracking**:
+  - Switch across **8 verified OpenStreetMap open-pit mining regions in India** — **Jharia (Muraidih OCP)**, **Korba (Gevra Mega OCP)**, **Singrauli (Nigahi OCP)**, **Talcher (Lingaraj OCP)**, **Joda East Iron Mine**, **Rampura Agucha Open Pit**, **Malanjkhand Copper Open Pit**, and **Neyveli Lignite Mine-I** — complete with quarry polygons, Satellite / Topographic / OSM layer switching, all-India view, crew GPS tracking, and evacuation sirens.
 
 ---
 

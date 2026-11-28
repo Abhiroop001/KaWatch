@@ -68,14 +68,21 @@ export default function Header() {
               <ChevronDown className="h-3.5 w-3.5 text-slate-500" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56">
+          <DropdownMenuContent align="end" className="w-80 max-h-96 overflow-y-auto">
             {Object.values(mines).map((m) => (
               <DropdownMenuItem
                 key={m.id}
                 onClick={() => setMineId(m.id)}
-                className="flex flex-col items-start gap-0.5 cursor-pointer"
+                className={`flex flex-col items-start gap-0.5 cursor-pointer py-2 ${
+                  m.id === activeMine.id ? "bg-blue-50/90 border-l-2 border-blue-700" : ""
+                }`}
               >
-                <span className="font-semibold text-xs text-slate-900">{m.name}</span>
+                <div className="w-full flex items-center justify-between gap-2">
+                  <span className="font-semibold text-xs text-slate-900">{m.name}</span>
+                  <span className="text-[10px] font-mono text-blue-700 shrink-0">
+                    {m.center[0].toFixed(2)}°N, {m.center[1].toFixed(2)}°E
+                  </span>
+                </div>
                 <span className="text-[10px] text-slate-500">{m.region}</span>
               </DropdownMenuItem>
             ))}
