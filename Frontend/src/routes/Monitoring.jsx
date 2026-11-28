@@ -1,6 +1,7 @@
 import SensorGrid from "@/components/panels/SensorGrid";
 import AIStatus from "@/components/panels/AIStatus";
 import Environment from "@/components/panels/Environment";
+import WeatherForecastPanel from "@/components/panels/WeatherForecastPanel";
 import { sensorRows } from "@/lib/mock";
 import { useMine } from "@/lib/mineContext";
 import { Activity } from "lucide-react";
@@ -20,6 +21,8 @@ export default function Monitoring() {
           Nodes: {activeMine.activeSensors}
         </span>
       </div>
+
+      <WeatherForecastPanel />
 
       <div className="grid grid-cols-12 gap-4">
         <div className="col-span-12 lg:col-span-6"><AIStatus /></div>

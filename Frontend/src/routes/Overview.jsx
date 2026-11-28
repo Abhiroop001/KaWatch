@@ -7,6 +7,7 @@ import Heatmap from "@/components/panels/Heatmap";
 import StatusPanel from "@/components/panels/StatusPanel";
 import AlertsPanel from "@/components/panels/AlertsPanel";
 import Predictions from "@/components/panels/Predictions";
+import WeatherForecastPanel from "@/components/panels/WeatherForecastPanel";
 import KaWatchLogo from "@/components/common/KaWatchLogo";
 import { trendData } from "@/lib/mock";
 import { useMine } from "@/lib/mineContext";
@@ -302,6 +303,9 @@ export default function Overview() {
           <StatusPanel />
         </div>
       </div>
+
+      {/* Live Weather & Short-Term Forecast (Open-Meteo WGS-84) */}
+      <WeatherForecastPanel />
 
       {/* 4. Middle Row: Live Slope Angle Trend & AI Predictions */}
       <div className="grid grid-cols-12 gap-4">

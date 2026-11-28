@@ -29,6 +29,8 @@
   - Stream and inspect real `.ply` scans (`Libo` & `Narvik` 40,401-vertex meshes) in Three.js (`@react-three/fiber`) with elevation gradient mapping and one-click routing into live Transformer inference.
 - **Geo-Verified Indian Open-Pit GIS & Worker Safety Tracking**:
   - Switch across **8 verified OpenStreetMap open-pit mining regions in India** — **Jharia (Muraidih OCP)**, **Korba (Gevra Mega OCP)**, **Singrauli (Nigahi OCP)**, **Talcher (Lingaraj OCP)**, **Joda East Iron Mine**, **Rampura Agucha Open Pit**, **Malanjkhand Copper Open Pit**, and **Neyveli Lignite Mine-I** — complete with quarry polygons, Satellite / Topographic / OSM layer switching, all-India view, crew GPS tracking, and evacuation sirens.
+- **Live Open-Meteo Weather & Slope Runoff Forecast**:
+  - Dynamically queries real-time temperature, precipitation/rainfall, wind speed/gusts, humidity, and barometric pressure for each active Indian mine's WGS-84 coordinates, alongside an interactive **Next 24h (3-hour step)** and **3-Day Outlook** with slope pore-pressure advisories, loading skeletons, and error retry handling.
 
 ---
 
