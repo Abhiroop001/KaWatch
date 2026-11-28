@@ -7,6 +7,7 @@ import Heatmap from "@/components/panels/Heatmap";
 import StatusPanel from "@/components/panels/StatusPanel";
 import AlertsPanel from "@/components/panels/AlertsPanel";
 import Predictions from "@/components/panels/Predictions";
+import KaWatchLogo from "@/components/common/KaWatchLogo";
 import { trendData } from "@/lib/mock";
 import { useMine } from "@/lib/mineContext";
 import {
@@ -125,16 +126,22 @@ export default function Overview() {
                 ))}
               </div>
 
-              <div className="pt-1">
-                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[0.22em] text-white uppercase drop-shadow">
-                  KAWATCH SENTINEL
-                </h2>
-                <div className="mt-2 flex flex-wrap items-center gap-3 text-sm sm:text-base font-medium tracking-[0.22em] text-slate-100 lowercase">
-                  <span>predictive</span>
-                  <span className="text-[10px] text-amber-400">▲</span>
-                  <span>safe</span>
-                  <span className="text-[10px] text-amber-400">▲</span>
-                  <span>real-time</span>
+              <div className="pt-1 flex items-center gap-4 sm:gap-5">
+                <KaWatchLogo
+                  variant="full"
+                  className="h-20 w-20 sm:h-24 sm:w-24 rounded-2xl ring-1 ring-sky-400/35 shadow-2xl shrink-0 bg-[#0b111a]"
+                />
+                <div>
+                  <h2 className="text-2xl sm:text-4xl font-extrabold tracking-[0.2em] text-white uppercase drop-shadow">
+                    KAWATCH SENTINEL
+                  </h2>
+                  <div className="mt-2 flex flex-wrap items-center gap-3 text-sm sm:text-base font-medium tracking-[0.22em] text-slate-100 lowercase">
+                    <span>predictive</span>
+                    <span className="text-[10px] text-amber-400">▲</span>
+                    <span>safe</span>
+                    <span className="text-[10px] text-amber-400">▲</span>
+                    <span>real-time</span>
+                  </div>
                 </div>
               </div>
 

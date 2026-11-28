@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Frontend/public/images/kawatch-logo.png" alt="KaWatch Official Logo" width="210" />
+</p>
+
 # KaWatch — Multimodal Rockfall AI & Slope Safety Command
 
 [![React 19](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)

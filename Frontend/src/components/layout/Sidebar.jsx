@@ -47,7 +47,10 @@ export default function Sidebar() {
         {/* Top architectural dashed hairline accent */}
         <div className="pt-2 px-3">
           <div className="border-t border-dashed border-sky-300/25 pt-3 pb-3 px-2 flex items-center gap-3">
-            <KaWatchLogo className="h-10 w-10 shrink-0 shadow-lg" />
+            <KaWatchLogo
+              variant="mark"
+              className="h-12 w-12 shrink-0 rounded-xl ring-1 ring-sky-400/35 shadow-lg bg-[#0b111a]"
+            />
             <div>
               <div className="font-extrabold tracking-wider text-base text-white leading-tight">
                 KAWATCH
