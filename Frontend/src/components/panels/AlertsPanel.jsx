@@ -38,7 +38,7 @@ export default function AlertsPanel() {
   };
 
   return (
-    <Card className="border shadow-sm overflow-hidden relative h-full">
+    <Card className="border shadow-sm overflow-hidden relative h-full bg-white flex flex-col justify-between">
       {activeNotification && (
         <div className="bg-emerald-600 text-white px-4 py-2 text-xs flex items-center justify-between animate-in slide-in-from-top duration-200">
           <div className="flex items-center gap-2">
@@ -53,10 +53,10 @@ export default function AlertsPanel() {
         </div>
       )}
 
-      <CardHeader className="py-3 px-5 border-b bg-slate-50/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <CardHeader className="py-3 px-4 border-b bg-slate-50/80 space-y-2.5">
         <div className="flex items-center gap-2">
-          <Siren className="h-4 w-4 text-red-600" />
-          <CardTitle className="text-sm font-bold text-slate-800">
+          <Siren className="h-4 w-4 text-red-600 shrink-0" />
+          <CardTitle className="text-sm font-bold text-slate-800 truncate">
             Mine Emergency Response &amp; Safety Center
           </CardTitle>
         </div>
@@ -65,7 +65,7 @@ export default function AlertsPanel() {
             size="sm"
             variant="destructive"
             onClick={() => triggerAction("Evacuate Sector", "Siren activated for toe hazard zone.")}
-            className="h-8 text-xs font-semibold"
+            className="h-7 px-2.5 text-xs font-semibold"
           >
             Evacuate Zone
           </Button>
@@ -73,14 +73,14 @@ export default function AlertsPanel() {
             size="sm"
             variant="outline"
             onClick={() => triggerAction("Pause Operations", "Haul truck standby orders dispatched.")}
-            className="h-8 text-xs font-medium"
+            className="h-7 px-2.5 text-xs font-medium"
           >
             Pause Operations
           </Button>
           <Button
             size="sm"
             onClick={() => triggerAction("Emergency Hotline", "Alert broadcast sent to Mine Safety HQ.")}
-            className="h-8 text-xs bg-[#1d4ed8] hover:bg-blue-700 text-white font-medium"
+            className="h-7 px-2.5 text-xs bg-[#1d4ed8] hover:bg-blue-700 text-white font-medium"
           >
             Contact Emergency
           </Button>

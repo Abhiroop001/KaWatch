@@ -268,7 +268,7 @@ export default function Overview() {
             alt="Surface rock bench geotechnical drilling operations"
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#08172e]/95 via-[#08172e]/45 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#040d1a] via-[#07152b]/80 to-[#08172e]/25" />
           <div className="relative z-10 h-full p-4 flex flex-col justify-between text-white">
             <div className="flex items-center justify-between">
               <Badge className="bg-[#1d4ed8] text-white border-none text-[10px]">

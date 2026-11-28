@@ -6,21 +6,39 @@ export default function StatusPanel() {
   const { activeMine, weather, weatherLoading } = useMine();
   const liveCur = weather?.current;
 
-  const tempOrRain = weatherLoading && !liveCur
+  const rainVal = weatherLoading && !liveCur
     ? "Loading..."
     : liveCur
-    ? `${liveCur.tempC?.toFixed(1)}°C / ${liveCur.precipitationMm?.toFixed(1)}mm`
-    : `${activeMine.temp} / ${activeMine.rainfall}`;
+    ? `${liveCur.precipitationMm?.toFixed(1)} mm`
+    : activeMine.rainfall;
+
+  const tempSub = liveCur
+    ? `${liveCur.tempC?.toFixed(1)}°C • ${liveCur.humidityPct}% RH`
+    : `${activeMine.temp} nominal`;
 
   return (
-    <Card className="border shadow-sm h-full">
-      <CardContent className="grid grid-cols-2 gap-3 pt-4">
-        <MetricTile label="Risk Level" value={activeMine.riskLevel} accent={activeMine.riskAccent} />
-        <MetricTile label="Active Sensors" value={activeMine.activeSensors} />
-        <MetricTile label="Mean Slope Dip" value={activeMine.meanAngle} />
+    <Card className="border shadow-sm h-full bg-white flex flex-col justify-center">
+      <CardContent className="grid grid-cols-2 gap-2.5 p-3.5 h-full">
         <MetricTile
-          label={liveCur ? "Live Temp / Rain" : "Rainfall (Site)"}
-          value={tempOrRain}
+          label="Risk Level"
+          value={activeMine.riskLevel}
+          sub={activeMine.pitDepth ? `Pit ${activeMine.pitDepth}` : undefined}
+          accent={activeMine.riskAccent}
+        />
+        <MetricTile
+          label="Active Sensors"
+          value={activeMine.activeSensors}
+          sub={`${activeMine.state} Belt`}
+        />
+        <MetricTile
+          label="Mean Slope Dip"
+          value={activeMine.meanAngle}
+          sub="Highwall Avg"
+        />
+        <MetricTile
+          label={liveCur ? "Live Rainfall" : "Rainfall (Site)"}
+          value={rainVal}
+          sub={tempSub}
         />
       </CardContent>
     </Card>

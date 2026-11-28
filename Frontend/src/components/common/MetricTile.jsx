@@ -1,9 +1,18 @@
-export default function MetricTile({label,value,accent}){
-  const tone = accent==="warning"?"text-amber-600":accent==="danger"?"text-red-600":"text-blue-700";
+export default function MetricTile({ label, value, sub, accent }) {
+  const tone =
+    accent === "warning"
+      ? "text-amber-600"
+      : accent === "danger"
+      ? "text-red-600"
+      : "text-blue-700";
+
   return (
-    <div className="rounded-lg border bg-white p-3">
-      <div className="text-xs text-gray-500">{label}</div>
-      <div className={`text-xl font-semibold ${tone}`}>{value}</div>
+    <div className="rounded-xl border border-slate-200 bg-white p-3 flex flex-col justify-between min-w-0">
+      <div className="text-[11px] font-medium text-slate-500 truncate">{label}</div>
+      <div className={`text-[15px] xl:text-base font-extrabold font-mono leading-tight mt-1 ${tone}`}>
+        {value}
+      </div>
+      {sub && <div className="text-[10px] font-mono text-slate-400 truncate mt-0.5">{sub}</div>}
     </div>
   );
 }
