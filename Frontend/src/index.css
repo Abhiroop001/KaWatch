@@ -1,10 +1,41 @@
-
 @import "leaflet/dist/leaflet.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Leaflet map CSS */
+:root {
+  --radius: 10px;
+}
 
+body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
 
-:root { --radius: 8px; }
+/* Signature diagonal polygon clip echoing industrial telemetry aesthetic */
+.clip-diagonal-panel {
+  clip-path: polygon(0 0, 74% 0, 54% 100%, 0 100%);
+}
+
+@media (max-width: 768px) {
+  .clip-diagonal-panel {
+    clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%);
+  }
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.55);
+}

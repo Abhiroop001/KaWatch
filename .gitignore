@@ -1,0 +1,7 @@
+**/__pycache__/
+*.pyc
+Frontend/node_modules/
+Frontend/dist/
+Backend/outputs/gradcam_*.png
+.DS_Store
+Thumbs.db

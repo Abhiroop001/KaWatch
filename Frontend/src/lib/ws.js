@@ -1,6 +1,5 @@
-export function connectRealtime(onMessage){
-  // Replace with ws://<host>/ws/realtime
-  const dummy = { close(){}, send(){} };
-  // No live simulation per your request; wire this to backend later.
+export function connectRealtime(_onMessage) {
+  // Real-time telemetry WebSocket mock/wrapper
+  const dummy = { close() {}, send() {} };
   return dummy;
 }

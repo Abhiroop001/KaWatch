@@ -1,0 +1,188 @@
+[
+  {
+    "id": "Libo-13-4-1",
+    "site": "Libo",
+    "title": "Libo-13-4-1 (Unstable \u2014 High Relief & Steep Asperities)",
+    "ground_truth_class": 0,
+    "ground_truth_label": "Unstable",
+    "in_test_set": true,
+    "ply_file": "Libo-13-4-1.ply",
+    "tif_file": "Libo-13-4-1_tif.png",
+    "polar_file": "Libo-13-4-1_polar.png",
+    "ply_url": "/samples/Libo-13-4-1.ply",
+    "tif_url": "/samples/Libo-13-4-1_tif.png",
+    "polar_url": "/samples/Libo-13-4-1_polar.png",
+    "ply_metrics": {
+      "z_relief": 26.2625,
+      "z_std": 5.1172,
+      "z_skew": 0.3026
+    },
+    "features": {
+      "Height": 26.2625,
+      "Roughness": 0.4873,
+      "Slope_Angle": 178.5319,
+      "Overhang_Ratio": 0.9998,
+      "Joint_Density": 0.2374,
+      "PAP_mean_orientation": 251.0,
+      "PAP_spread": 6.507,
+      "Block_Size": 100.0,
+      "Grasselli_mean_orientation": 309.0,
+      "Grasselli_spread": 96.7383
+    }
+  },
+  {
+    "id": "Libo-2-1-4",
+    "site": "Libo",
+    "title": "Libo-2-1-4 (Moderate \u2014 Weathered Bedding Joint)",
+    "ground_truth_class": 0,
+    "ground_truth_label": "Unstable",
+    "in_test_set": true,
+    "ply_file": "Libo-2-1-4.ply",
+    "tif_file": "Libo-2-1-4_tif.png",
+    "polar_file": "Libo-2-1-4_polar.png",
+    "ply_url": "/samples/Libo-2-1-4.ply",
+    "tif_url": "/samples/Libo-2-1-4_tif.png",
+    "polar_url": "/samples/Libo-2-1-4_polar.png",
+    "ply_metrics": {
+      "z_relief": 12.4367,
+      "z_std": 2.5898,
+      "z_skew": 0.5468
+    },
+    "features": {
+      "Height": 12.4367,
+      "Roughness": 0.4845,
+      "Slope_Angle": 178.8115,
+      "Overhang_Ratio": 1.0,
+      "Joint_Density": 0.2347,
+      "PAP_mean_orientation": 305.0,
+      "PAP_spread": 121.489,
+      "Block_Size": 100.0,
+      "Grasselli_mean_orientation": 309.0,
+      "Grasselli_spread": 96.7383
+    }
+  },
+  {
+    "id": "Libo-10-2-3",
+    "site": "Libo",
+    "title": "Libo-10-2-3 (Moderate \u2014 Undulating Shear Plane)",
+    "ground_truth_class": 1,
+    "ground_truth_label": "Moderate",
+    "in_test_set": true,
+    "ply_file": "Libo-10-2-3.ply",
+    "tif_file": "Libo-10-2-3_tif.png",
+    "polar_file": "Libo-10-2-3_polar.png",
+    "ply_url": "/samples/Libo-10-2-3.ply",
+    "tif_url": "/samples/Libo-10-2-3_tif.png",
+    "polar_url": "/samples/Libo-10-2-3_polar.png",
+    "ply_metrics": {
+      "z_relief": 15.3984,
+      "z_std": 2.5935,
+      "z_skew": 0.0071
+    },
+    "features": {
+      "Height": 15.3984,
+      "Roughness": 0.4815,
+      "Slope_Angle": 179.6027,
+      "Overhang_Ratio": 1.0,
+      "Joint_Density": 0.2318,
+      "PAP_mean_orientation": 251.0,
+      "PAP_spread": 6.507,
+      "Block_Size": 100.0,
+      "Grasselli_mean_orientation": 309.0,
+      "Grasselli_spread": 96.7383
+    }
+  },
+  {
+    "id": "Libo-2-2-2",
+    "site": "Libo",
+    "title": "Libo-2-2-2 (Moderate \u2014 Steep Overhanging Bench)",
+    "ground_truth_class": 1,
+    "ground_truth_label": "Moderate",
+    "in_test_set": true,
+    "ply_file": "Libo-2-2-2.ply",
+    "tif_file": "Libo-2-2-2_tif.png",
+    "polar_file": "Libo-2-2-2_polar.png",
+    "ply_url": "/samples/Libo-2-2-2.ply",
+    "tif_url": "/samples/Libo-2-2-2_tif.png",
+    "polar_url": "/samples/Libo-2-2-2_polar.png",
+    "ply_metrics": {
+      "z_relief": 13.7053,
+      "z_std": 2.4091,
+      "z_skew": -0.0441
+    },
+    "features": {
+      "Height": 13.7053,
+      "Roughness": 0.4859,
+      "Slope_Angle": 178.675,
+      "Overhang_Ratio": 1.0,
+      "Joint_Density": 0.2361,
+      "PAP_mean_orientation": 251.0,
+      "PAP_spread": 6.507,
+      "Block_Size": 100.0,
+      "Grasselli_mean_orientation": 309.0,
+      "Grasselli_spread": 96.7383
+    }
+  },
+  {
+    "id": "Narvik-3-1-7",
+    "site": "Narvik",
+    "title": "Narvik-3-1-7 (Stable \u2014 Interlocking Granite Facet)",
+    "ground_truth_class": 2,
+    "ground_truth_label": "Stable",
+    "in_test_set": true,
+    "ply_file": "Narvik-3-1-7.ply",
+    "tif_file": "Narvik-3-1-7_tif.png",
+    "polar_file": "Narvik-3-1-7_polar.png",
+    "ply_url": "/samples/Narvik-3-1-7.ply",
+    "tif_url": "/samples/Narvik-3-1-7_tif.png",
+    "polar_url": "/samples/Narvik-3-1-7_polar.png",
+    "ply_metrics": {
+      "z_relief": 6.6359,
+      "z_std": 0.9049,
+      "z_skew": -0.1542
+    },
+    "features": {
+      "Height": 6.6359,
+      "Roughness": 0.4794,
+      "Slope_Angle": 179.2676,
+      "Overhang_Ratio": 1.0,
+      "Joint_Density": 0.2298,
+      "PAP_mean_orientation": 235.0,
+      "PAP_spread": 4.7911,
+      "Block_Size": 100.0,
+      "Grasselli_mean_orientation": 215.0,
+      "Grasselli_spread": 60.1127
+    }
+  },
+  {
+    "id": "Narvik-6-3-5",
+    "site": "Narvik",
+    "title": "Narvik-6-3-5 (Stable \u2014 Smooth Planar Joint)",
+    "ground_truth_class": 2,
+    "ground_truth_label": "Stable",
+    "in_test_set": true,
+    "ply_file": "Narvik-6-3-5.ply",
+    "tif_file": "Narvik-6-3-5_tif.png",
+    "polar_file": "Narvik-6-3-5_polar.png",
+    "ply_url": "/samples/Narvik-6-3-5.ply",
+    "tif_url": "/samples/Narvik-6-3-5_tif.png",
+    "polar_url": "/samples/Narvik-6-3-5_polar.png",
+    "ply_metrics": {
+      "z_relief": 7.069,
+      "z_std": 1.324,
+      "z_skew": 0.616
+    },
+    "features": {
+      "Height": 7.069,
+      "Roughness": 0.4779,
+      "Slope_Angle": 179.719,
+      "Overhang_Ratio": 0.9999,
+      "Joint_Density": 0.2284,
+      "PAP_mean_orientation": 235.0,
+      "PAP_spread": 4.7911,
+      "Block_Size": 100.0,
+      "Grasselli_mean_orientation": 215.0,
+      "Grasselli_spread": 60.1127
+    }
+  }
+]

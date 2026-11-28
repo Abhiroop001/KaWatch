@@ -1,42 +1,30 @@
-# KaWatch
+# KaWatch — Multimodal Rockfall AI & Slope Safety Command
 
-KaWatch is a modern, real-time **Rockfall & Slope Stability Monitoring System** designed for geotechnical safety and hazard assessment. The application integrates an interactive 3D spatial terrain viewer, GIS mapping, real-time analytics, a FastAPI microservice, and a dual AI/ML inference engine utilizing a fine-tuned **DenseNet121** deep learning model alongside a classical Scikit-Learn slope risk predictor.
+[![React 19](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite_7-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org/)
+[![Leaflet](https://img.shields.io/badge/Leaflet_GIS-199900?style=for-the-badge&logo=leaflet&logoColor=white)](https://leafletjs.com/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![PyTorch](https://img.shields.io/badge/PyTorch_2.6-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
 
----
-
-### 🛠️ Tech Stack & Technologies
-
-![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=three.js&logoColor=white)
-![Leaflet](https://img.shields.io/badge/Leaflet_GIS-199900?style=for-the-badge&logo=leaflet&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Python](https://img.shields.io/badge/Python_3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
+**KaWatch** is an end-to-end, real-time **Rockfall & Slope Stability Monitoring System** designed for geotechnical hazard assessment in open-pit and steep highwall mining operations. It combines a high-contrast industrial telemetry dashboard, interactive Three.js 3D `.PLY` point-cloud inspection, dynamic Leaflet GIS hazard mapping, a GPU-accelerated FastAPI microservice, our **4-Modality Vision Transformer (`HighCapacityMultimodalTransformer` + `Swin-T`)**, **Surface-Grounded Grad-CAM XAI (`ResNet-18 Layer4`)**, and a classical **Random Forest** predictor.
 
 ---
 
-## Technical Stack
+## Key AI & Engineering Capabilities
 
-| Component | Technologies Used |
-| :--- | :--- |
-| **Frontend UI** | React 19, Vite, Tailwind CSS, Shadcn UI / Radix UI, Lucide Icons |
-| **Geospatial & 3D Engine** | Three.js (`@react-three/fiber`, `@react-three/drei`), Leaflet (`react-leaflet`) |
-| **Data Analytics** | Recharts, Chart.js, Axios, React Router v7 |
-| **Backend API Gateway** | Python 3.10+, FastAPI, Pydantic, Uvicorn |
-| **AI / ML Microservice** | TensorFlow 2.x (DenseNet121 CNN), Joblib, Scikit-Learn, NumPy, Pandas, Pillow |
-
----
-
-## Core System Features
-
-- **3D Slope & Terrain Viewer**: Interactive 3D web rendering of mountain slopes and rockfall zones powered by Three.js and `@react-three/fiber`.
-- **Geospatial GIS Mapping**: Real-time Leaflet map integration displaying hazard locations, slope coordinates, and regional risk alerts.
-- **DenseNet121 Computer Vision Engine**: Automated image-based rockfall risk classification (Stable vs. Unstable) using a fine-tuned DenseNet121 convolutional neural network.
-- **Classical ML Slope Predictor**: Machine learning model evaluating geotechnical metrics (slope angle, soil moisture, rock friction) to predict landslide probability.
-- **Real-Time Analytics Dashboard**: Live metrics visualization using Recharts for monitoring sensor feeds, risk indices, and historical trend analysis.
+- **4-Modality Vision Transformer (`HighCapacityMultimodalTransformer`)**:
+  - Fuses **3D PLY vertex geometry** (`z_relief`, `z_std`, `z_skew`), **Swin-T (`swin_t`) heightmap tokens** (`768-d`), **Polar shear contour tokens** (`768-d`), and **cyclical geotechnical slope features** (`Height`, `Roughness`, `Slope_Angle`, `Overhang_Ratio`, `Joint_Density`, `sin(PAP)`, `cos(PAP)`, `PAP_spread`).
+  - Trained under strict **60% / 40% stratified holdout** (`186` train / `124` test across `310` matched Libo & Narvik joint patches) with **Random Erase**, **Modality Dropout**, **MixUp**, and **CutMix**.
+  - **Benchmarks**: **`95.97%`** verified checkpoint accuracy (`119/124`, Micro-AUC `0.9946`) / **`94.35%`** notebook benchmark (`+15.32%` over the `79.03%` ResNet-18 CNN baseline) using only **`183,363` parameters (`0.50 MFLOPs`)**.
+- **Surface-Grounded Multimodal Grad-CAM (`100.0%` TIF Surface Localization)**:
+  - Isolates physical rock specimen geometry $M_{\text{rock}}$ and polar stereonet disk $M_{\text{polar\_disk}}$ cleanly from white scanner borders and coordinate tick labels, achieving **`124/124 (100.00%)`** TIF Pointing Game hit accuracy and **`246/248 (99.19%)`** composite accuracy.
+- **Interactive 3D LiDAR Point Cloud Viewer**:
+  - Stream and inspect real `.ply` scans (`Libo` & `Narvik` 40,401-vertex meshes) in Three.js (`@react-three/fiber`) with elevation gradient mapping and one-click routing into live Transformer inference.
+- **Multi-Mine GIS & Worker Safety Tracking**:
+  - Switch dynamically across **Libo Highwall Pit**, **Narvik Open-Cast**, and **Jharia Coalfield Pit #3**, monitor crew telemetry on Leaflet maps, and dispatch automated evacuation sirens & alert rules.
 
 ---
 
@@ -44,63 +32,65 @@ KaWatch is a modern, real-time **Rockfall & Slope Stability Monitoring System** 
 
 ```mermaid
 flowchart TD
-    subgraph Frontend Client
-        A[React 19 + Vite Dashboard]
-        B[Three.js 3D Terrain Viewer]
-        C[Leaflet GIS Map Interface]
+    subgraph Frontend["Frontend Dashboard (React 19 + Vite)"]
+        OV["Overview Hero & Diagonal Telemetry Carousel"]
+        PR["Multimodal Transformer AI + Surface-Grounded Grad-CAM"]
+        VS["Grad-CAM Vision XAI Classifier"]
+        PC["Three.js 3D .PLY LiDAR Viewer"]
+        GIS["Leaflet Mine GIS & Worker Safety"]
     end
 
-    subgraph FastAPI Backend
-        D[FastAPI REST API Server]
-        E[Image Preprocessing & Static Files]
+    subgraph API["FastAPI Microservice (Backend/main.py)"]
+        MM["POST /api/predict/multimodal"]
+        UP["POST /upload_and_predict/"]
+        CL["POST /predict"]
+        SM["GET /api/multimodal/samples"]
     end
 
-    subgraph AI / ML Inference Engine
-        F[DenseNet121 CNN Classifier]
-        G[Scikit-Learn Slope Risk Model]
+    subgraph Engine["PyTorch & ML Inference Suite"]
+        SW["Swin-T 768-d Visual Encoder + HighCapacityMultimodalTransformer"]
+        GC["ResNet-18 Layer-4 Surface-Grounded Grad-CAM Renderer"]
+        RF["Scikit-Learn Random Forest (my_model.pkl)"]
     end
 
-    A -->|Hazard Image Upload & Sensor Data| D
-    B -->|Render 3D Terrain| A
-    C -->|GIS Spatial Data| A
-    D -->|Image File Processing| E
-    E -->|Inference Query| F
-    D -->|Geotechnical Data| G
-    F -->|Classification Output| D
-    G -->|Risk Index Score| D
+    PR -->|4-Modality Upload / Specimen ID| MM
+    VS -->|TIF / PNG Image Upload| UP
+    PR -->|10 Geotechnical Params| CL
+    PC -->|Fetch .PLY Mesh| SM
+    MM --> SW --> GC
+    UP --> GC
+    CL --> RF
 ```
-
----
-
-## 👥 Contributors & Key Contributions
-
-### 🔹 [Anirban Sil](https://github.com/Anirban-Sil) — *Frontend & Geospatial/3D Visualization Engineer*
-- Designed and engineered the React 19 + Vite frontend dashboard using Tailwind CSS and Shadcn UI components.
-- Developed the 3D terrain and slope viewer using Three.js (`@react-three/fiber` and `@react-three/drei`) for interactive spatial rockfall rendering.
-- Integrated Leaflet GIS mapping (`react-leaflet`) for interactive hazard location tracking and regional heatmaps.
-- Built real-time analytics widgets and chart dashboards using Recharts to visualize geotechnical metrics and risk indices.
-
-### 🔹 [Abhiroop Mukherjee](https://github.com/Abhiroop001) — *AI/ML Architect & Backend Engineer*
-- Architected the high-performance FastAPI backend REST API with asynchronous endpoints and static file serving.
-- Trained and integrated the fine-tuned DenseNet121 CNN model (`best_densenet121.h5`) for automated rockfall stability classification.
-- Developed the classical Scikit-Learn machine learning pipeline (`slope_model.pkl`) for predicting slope failure risk based on numerical geological data.
-- Built the automated image upload processing, bounding annotation, and JSON inference response pipeline.
 
 ---
 
 ## Repository Structure
 
-```
+```text
 KaWatch/
-├── Frontend/           # React 19 + Vite client application
-│   ├── src/            # Components, 3D Canvas, Maps, Charts
-│   └── package.json
-├── Backend/            # FastAPI microservice & AI/ML models
-│   ├── main.py         # FastAPI application & ML endpoints
-│   ├── best_densenet121.h5  # Trained DenseNet121 CNN model
-│   ├── slope_model.pkl # Trained Scikit-Learn risk model
-│   ├── uploads/        # Uploaded test images
-│   └── outputs/        # Processed inference outputs
+├── Backend/
+│   ├── main.py                              # FastAPI server (Transformer, Grad-CAM, RF, PLY parser)
+│   ├── run.py                               # Uvicorn server launcher
+│   ├── requirements.txt                     # Python backend dependencies
+│   ├── models/
+│   │   ├── multimodal_transformer_rockfall.pth  # Pure Transformer state_dict (0.71 MB)
+│   │   ├── multimodal_inference_bundle.pt   # Weights + scalers + config + benchmarks (0.72 MB)
+│   │   └── cnn_gradcam_fp16.pt              # ResNet-18 Surface-Grounded Grad-CAM weights (43.0 MB)
+│   ├── samples/                             # 6 curated Libo & Narvik specimen packages (.ply + _tif.png + _polar.png + catalog.json)
+│   ├── my_model.pkl                         # Classical 10-feature Random Forest model
+│   ├── slope_model.pkl                      # 9-feature Random Forest model
+│   ├── best_densenet121.h5                  # Optional legacy Keras DenseNet-121 checkpoint
+│   ├── uploads/                             # Uploaded .ply & scan files
+│   └── outputs/                             # Rendered Grad-CAM & output overlays
+├── Frontend/
+│   ├── public/images/                       # Clean industrial mining visual assets
+│   ├── public/favicon.svg                   # Custom KaWatch SVG crest
+│   ├── src/
+│   │   ├── lib/                             # api.js, mineContext.jsx, tiffHelper.js, mock.js, ws.js
+│   │   ├── components/                      # Header, Sidebar, KaWatchLogo, Heatmap, AlertsPanel, Predictions, UI primitives
+│   │   └── routes/                          # Overview, Prediction, DeployModel, image (3D PLY), Monitoring, RiskAssessment, WorkerTracker, Alerts, SystemHealth
+│   ├── package.json
+│   └── vite.config.js
 └── README.md
 ```
 
@@ -108,46 +98,40 @@ KaWatch/
 
 ## Setup & Local Execution
 
-### 1. Prerequisites
-- **Node.js**: v18+
-- **Python**: v3.10+
-- **pip**: Package manager for Python
+### 1. Backend Setup (FastAPI + PyTorch GPU/CPU)
+```bash
+cd Backend
+pip install -r requirements.txt
+python run.py
+```
+*Starts API at `http://127.0.0.1:8000` (Swagger UI at `/docs`, health check at `/api/health`).*
 
----
-
-### 2. Frontend Setup (React + Vite)
-
+### 2. Frontend Setup (React 19 + Vite)
 ```bash
 cd Frontend
 npm install
 npm run dev
 ```
-*Runs locally on `http://localhost:5173` (or default Vite port)*
+*Runs locally on `http://127.0.0.1:5173` with Vite proxy preconfigured for `/api`, `/predict`, `/upload_and_predict`, `/samples`, `/files`, and `/outputs`.*
 
 ---
 
-### 3. Backend Setup (FastAPI + AI Models)
+## API Summary (`http://127.0.0.1:8000`)
 
-```bash
-cd Backend
-pip install fastapi uvicorn tensorflow joblib pandas numpy pillow pydantic
-uvicorn main:app --reload --port 8000
-```
-*Runs locally on `http://localhost:8000`*
+- `GET /api/health` — Live GPU/CPU status, loaded models (`transformer_loaded`, `cnn_gradcam_loaded`, `classical_loaded`), and verified benchmark metrics.
+- `GET /api/multimodal/samples` — Returns 6 real `Libo` and `Narvik` 4-modality field specimens with preview URLs and geotechnical features.
+- `POST /api/predict/multimodal` — Runs 4-modality Transformer inference (`.ply` + TIF heightmap + Polar shear + physical features) and returns calibrated class probabilities, 3D PLY metrics, and Surface-Grounded Grad-CAM PNG overlays.
+- `POST /upload_and_predict/` — Classifies `.tif/.tiff/.png/.jpg` rock scans and returns Surface-Grounded Grad-CAM heatmaps.
+- `POST /predict` — Classical 10-feature Random Forest geotechnical predictor (`my_model.pkl`).
 
 ---
 
-## API Summary
+## Contributors & Key Contributions
 
-### FastAPI Server (`http://localhost:8000`)
-- `GET /` — API health check and service status.
-- `POST /predict-cnn` — Upload an image to run DenseNet121 CNN inference (returns `stable` vs `unstable` classification & confidence).
-- `POST /predict-classical` — Send numerical slope parameters to evaluate geological failure probability.
-- `GET /files/{filename}` — Serve uploaded source files.
-- `GET /outputs/{filename}` — Serve processed output annotations..
+- **[Anirban Sil](https://github.com/Anirban-Sil)** — *Frontend & Geospatial/3D Visualization Engineer*: React 19 + Vite UI foundation, Three.js `.PLY` viewer, Leaflet GIS integration, Recharts analytics panels.
+- **[Abhiroop Mukherjee](https://github.com/Abhiroop001)** — *AI/ML Architect & Full-Stack Integration Engineer*: 4-Modality Vision Transformer (`95.97%` checkpoint acc), Surface-Grounded Grad-CAM (`100%` Pointing Game), FastAPI inference microservice, KaWatch industrial dashboard redesign & full model-to-UI pipeline.
 
 ---
 
 ## License
-
 Distributed under the MIT License.
