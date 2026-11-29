@@ -44,16 +44,16 @@
 
 All coordinates, perimeter polygons (`boundary`), bench risk markers, and worker positions in [`indiaMinesData.js`](Frontend/src/lib/indiaMinesData.js) are anchored to OpenStreetMap `landuse=quarry` extents:
 
-| Mine Key | Region & Pit Site | State | Operator / Belt | Commodity | WGS-84 Center | Mean Dip | Pit Depth |
-| :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `jharia` *(default)* | **Jharia Coalfield (Muraidih OCP)** | Jharkhand | BCCL (Area I — Muraidih OCP) | Coking Coal | `23.7955° N, 86.2398° E` | `52.4°` | `165 m` |
-| `gevra` | **Korba Coalfield (Gevra Mega OCP)** | Chhattisgarh | SECL (Korba Coalfield) | Thermal Coal | `22.3346° N, 82.5861° E` | `44.8°` | `240 m` |
-| `singrauli` | **Singrauli Coalfield (Nigahi OCP)** | Madhya Pradesh | NCL (Moher Sub-Basin) | Thermal Coal | `24.1501° N, 82.6195° E` | `48.2°` | `210 m` |
-| `talcher` | **Talcher Coalfield (Lingaraj OCP)** | Odisha | MCL (Angul Coalfield) | Thermal Coal | `20.9617° N, 85.1812° E` | `43.5°` | `140 m` |
-| `joda` | **Singhbhum Belt (Joda East Iron Mine)** | Odisha | Singhbhum–Keonjhar Iron Belt | Iron Ore | `22.0079° N, 85.4365° E` | `56.1°` | `195 m` |
-| `agucha` | **Rampura Agucha Open Pit** | Rajasthan | Bhilwara Crystalline Belt | Lead–Zinc | `25.8425° N, 74.7467° E` | `58.9°` | `370 m` |
-| `malanjkhand` | **Malanjkhand Copper Open Pit** | Madhya Pradesh | Balaghat Granitic Reef Complex | Copper Ore | `22.0093° N, 80.7115° E` | `54.7°` | `250 m` |
-| `neyveli` | **Neyveli Lignite Open-Cast Mine-I** | Tamil Nadu | NLCIL (Cuddalore Basin) | Lignite | `11.5597° N, 79.5066° E` | `38.6°` | `115 m` |
+| Site Key | Mine Name & State | Operator & Commodity | WGS-84 Center | Dip | Depth |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| `jharia` *(default)* | **Jharia Coalfield (Muraidih OCP)**, Jharkhand | BCCL Area I • Coking Coal | `23.7955°N, 86.2398°E` | `52.4°` | `165m` |
+| `gevra` | **Korba Coalfield (Gevra Mega OCP)**, Chhattisgarh | SECL • Thermal Coal | `22.3346°N, 82.5861°E` | `44.8°` | `240m` |
+| `singrauli` | **Singrauli Coalfield (Nigahi OCP)**, Madhya Pradesh | NCL • Thermal Coal | `24.1501°N, 82.6195°E` | `48.2°` | `210m` |
+| `talcher` | **Talcher Coalfield (Lingaraj OCP)**, Odisha | MCL • Thermal Coal | `20.9617°N, 85.1812°E` | `43.5°` | `140m` |
+| `joda` | **Singhbhum Belt (Joda East Iron Mine)**, Odisha | Keonjhar Belt • Iron Ore | `22.0079°N, 85.4365°E` | `56.1°` | `195m` |
+| `agucha` | **Rampura Agucha Open Pit**, Rajasthan | Bhilwara Belt • Lead–Zinc | `25.8425°N, 74.7467°E` | `58.9°` | `370m` |
+| `malanjkhand` | **Malanjkhand Copper Open Pit**, Madhya Pradesh | Balaghat Reef • Copper | `22.0093°N, 80.7115°E` | `54.7°` | `250m` |
+| `neyveli` | **Neyveli Lignite Open-Cast Mine-I**, Tamil Nadu | NLCIL • Lignite | `11.5597°N, 79.5066°E` | `38.6°` | `115m` |
 
 ---
 
